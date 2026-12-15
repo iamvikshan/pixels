@@ -23,8 +23,8 @@
     "upd": "apt update && apt upgrade -y && bun upgrade && bun update --latest && bun f"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.0.0",
-    "@astrojs/mdx": "^7.0.0",
+    "@astrojs/cloudflare": "^15.0.0",
+    "@astrojs/mdx": "^8.0.0",
     "@astrojs/partytown": "^2.1.7",
     "@astrojs/sitemap": "^3.7.2",
     "@tailwindcss/vite": "^4.3.0",
