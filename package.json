@@ -10,9 +10,8 @@
     "build:dev": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "f": "(git diff --name-only --diff-filter=ACMR HEAD && git ls-files --others --exclude-standard) | xargs bunx prettier --write --ignore-unknown",
-    "f:all": "prettier --write .",
-    "f:check": "prettier --check .",
+    "f": "bun fmt",
+    "f:check": "bun fmt --check",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "types": "tsc --noEmit",
@@ -20,7 +19,8 @@
     "prepare": "test -d .git && git config core.hooksPath .githooks || true",
     "postinstall": "astro telemetry disable",
     "bs": "scripts/bootstrap.sh",
-    "upd": "apt update && apt upgrade -y && bun upgrade && bun update --latest && bun f"
+    "upd": "apt update && apt upgrade -y && bun upgrade && bun update --latest && bun f",
+    "f:changed": "bun fmt --changed"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.0.0",
@@ -46,9 +46,6 @@
     "eslint": "^10.3.0",
     "eslint-plugin-astro": "^3.2.3",
     "fs-extra": "^11.3.5",
-    "prettier": "^3.8.3",
-    "prettier-plugin-astro": "^0.14.1",
-    "prettier-plugin-tailwindcss": "^0.8.0",
     "typescript": "^6.0.3"
   }
 }
