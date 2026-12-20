@@ -17,7 +17,7 @@
   "conventions": {
     "typescript": "strict mode (tsconfig.json enforced)",
     "formatting": "prettier@3.8.3 with astro + tailwind plugins, 100 char line width",
-    "git": "husky@9.1.7 with pre-commit hooks",
+    "git": "native .githooks (core.hooksPath)",
     "naming": "kebab-case for files, PascalCase for components",
     "content": {
       "format": "MDX with YAML frontmatter",

@@ -1,0 +1,17 @@
+#!/usr/bin/env sh
+set -e
+if [ "${GITHOOKS_SKIP:-}" = "1" ]; then
+  echo "GITHOOKS_SKIP=1; skipping pre-commit hooks"
+  exit 0
+fi
+sh "$(git rev-parse --show-toplevel)/.githooks/sentry.sh" || exit $?
+
+echo "Running staged Prettier check..."
+STAGED_LIST="$(mktemp)"
+trap 'rm -f "$STAGED_LIST"' EXIT
+
+git diff --cached --name-only --diff-filter=ACMR > "$STAGED_LIST"
+if [ -s "$STAGED_LIST" ]; then
+  tr '\n' '\0' < "$STAGED_LIST" | xargs -0 ./node_modules/.bin/prettier --write --ignore-unknown
+  tr '\n' '\0' < "$STAGED_LIST" | xargs -0 git add --
+fi

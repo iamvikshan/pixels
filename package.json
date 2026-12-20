@@ -17,7 +17,7 @@
     "lint:fix": "eslint . --fix",
     "types": "tsc --noEmit",
     "check": "bun run lint && bun run types",
-    "prepare": "test -d .git && husky || true",
+    "prepare": "test -d .git && git config core.hooksPath .githooks || true",
     "postinstall": "astro telemetry disable",
     "bs": "scripts/bootstrap.sh",
     "upd": "apt update && apt upgrade -y && bun upgrade && bun update --latest && bun f"
@@ -46,7 +46,6 @@
     "eslint": "^10.3.0",
     "eslint-plugin-astro": "^3.2.3",
     "fs-extra": "^11.3.5",
-    "husky": "^9.1.7",
     "prettier": "^3.8.3",
     "prettier-plugin-astro": "^0.14.1",
     "prettier-plugin-tailwindcss": "^0.8.0",
