@@ -16,8 +16,8 @@
   },
   "conventions": {
     "typescript": "strict mode (tsconfig.json enforced)",
-    "formatting": "prettier@3.8.3 with astro + tailwind plugins, 100 char line width",
-    "git": "husky@9.1.7 with pre-commit hooks",
+    "formatting": "bun fmt (bunfig.toml)",
+    "git": "native .githooks (core.hooksPath)",
     "naming": "kebab-case for files, PascalCase for components",
     "content": {
       "format": "MDX with YAML frontmatter",
@@ -38,7 +38,12 @@
     "typescript": "tsc type checking"
   },
   "integrations": {
-    "astro": ["@astrojs/mdx", "@astrojs/cloudflare", "@astrojs/sitemap", "@astrojs/partytown"],
+    "astro": [
+      "@astrojs/mdx",
+      "@astrojs/cloudflare",
+      "@astrojs/sitemap",
+      "@astrojs/partytown"
+    ],
     "dependencies": ["tinacms", "gsap", "sharp"]
   },
   "notes": "Content collections migrated to Astro v6 format with glob() loaders. ESLint config verification recommended."
