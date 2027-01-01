@@ -47,5 +47,8 @@
     "eslint-plugin-astro": "^3.2.3",
     "fs-extra": "^11.3.5",
     "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "ws": "^8.23.4"
   }
 }
